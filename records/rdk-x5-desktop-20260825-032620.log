@@ -1,0 +1,107 @@
+
+[2026-08-25T03:26:20+08:00] 系统与图形状态
+user=sunrise display=:0.0 xauthority=/home/sunrise/.Xauthority
+Linux ubuntu 6.1.83 #1 SMP PREEMPT Wed Apr  8 21:09:59 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+RDKOS=3.5.0
+
+DRM devices:
+总计 0
+drwxr-xr-x  2 root root        120 Aug 25 03:23 by-path
+crw-rw----+ 1 root video  226,   0 Aug 25 03:12 card0
+crw-rw----+ 1 root video  226,   1 Aug 25 03:23 card1
+crw-rw----+ 1 root render 226, 128 Aug 25 03:12 renderD128
+crw-rw----+ 1 root render 226, 129 Aug 25 03:12 renderD129
+/sys/class/drm/card0/device/driver -> /sys/bus/platform/drivers/galcore
+/sys/class/drm/card1/device/driver -> /sys/bus/platform/drivers/vs-drm
+
+RDK packages:
+hobot-boot	3.1.0-20260409105641
+hobot-configs	3.1.4-20260409105753
+hobot-multimedia	3.0.5-20260409105737
+
+Active display mode:
+Screen 0: minimum 320 x 200, current 1920 x 1080, maximum 4096 x 4096
+HDMI-1 disconnected primary (normal left inverted right x axis y axis)
+
+EGL vendor:
+EGL vendor string: Vivante Corporation
+EGL vendor string: Vivante Corporation
+
+Xorg acceleration:
+[    14.987] (II) modeset(0): using drv /dev/dri/card1
+[    15.375] (II) modeset(0): glamor X acceleration enabled on Vivante GC8000L
+[    15.939] (II) modeset(0): [DRI2]   DRI driver: vs-drm
+[    15.952] (EE) AIGLX error: dlopen of /usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so failed (/usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so: cannot open shared object file: No such file or directory)
+[    15.953] (EE) AIGLX error: unable to load driver vs-drm
+
+XFCE compositor:
+true
+
+[2026-08-25T03:26:21+08:00] 前置检查
+[INFO] 配置备份目录：/var/backups/rdk-x5-desktop-20260825-032620
+
+[2026-08-25T03:26:21+08:00] 启用 RDK 官方 GPU 桌面配置
+
+[2026-08-25T03:26:21+08:00] 确保使用 HDMI 输出
+
+[2026-08-25T03:26:21+08:00] 写入 Xorg 1920x1080 首选模式
+
+[2026-08-25T03:26:21+08:00] 安装登录后自动强制 1080p60 的脚本
+
+[2026-08-25T03:26:21+08:00] 确保桌面用户拥有 GPU 设备权限
+
+[2026-08-25T03:26:21+08:00] 关闭 Xfce 合成器以降低嵌入式桌面延迟
+
+[2026-08-25T03:26:21+08:00] 立即切换当前 HDMI 会话到 1920x1080@60Hz
+[WARN] 当前会话未发现 HDMI 输出；登录 Xfce 后会由自动启动项再次设置。
+[INFO] 配置已应用；如果本次启动前 GPU 配置处于关闭状态，需要重启后 Xorg 才会加载。
+
+[2026-08-25T03:26:22+08:00] 系统与图形状态
+user=sunrise display=:0.0 xauthority=/home/sunrise/.Xauthority
+Linux ubuntu 6.1.83 #1 SMP PREEMPT Wed Apr  8 21:09:59 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+RDKOS=3.5.0
+
+DRM devices:
+总计 0
+drwxr-xr-x  2 root root        120 Aug 25 03:23 by-path
+crw-rw----+ 1 root video  226,   0 Aug 25 03:12 card0
+crw-rw----+ 1 root video  226,   1 Aug 25 03:23 card1
+crw-rw----+ 1 root render 226, 128 Aug 25 03:12 renderD128
+crw-rw----+ 1 root render 226, 129 Aug 25 03:12 renderD129
+/sys/class/drm/card0/device/driver -> /sys/bus/platform/drivers/galcore
+/sys/class/drm/card1/device/driver -> /sys/bus/platform/drivers/vs-drm
+
+RDK packages:
+hobot-boot	3.1.0-20260409105641
+hobot-configs	3.1.4-20260409105753
+hobot-multimedia	3.0.5-20260409105737
+
+Active display mode:
+Screen 0: minimum 320 x 200, current 1920 x 1080, maximum 4096 x 4096
+HDMI-1 disconnected primary (normal left inverted right x axis y axis)
+
+EGL vendor:
+EGL vendor string: Vivante Corporation
+EGL vendor string: Vivante Corporation
+
+Xorg acceleration:
+[    14.987] (II) modeset(0): using drv /dev/dri/card1
+[    15.375] (II) modeset(0): glamor X acceleration enabled on Vivante GC8000L
+[    15.939] (II) modeset(0): [DRI2]   DRI driver: vs-drm
+[    15.952] (EE) AIGLX error: dlopen of /usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so failed (/usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so: cannot open shared object file: No such file or directory)
+[    15.953] (EE) AIGLX error: unable to load driver vs-drm
+
+XFCE compositor:
+false
+
+[2026-08-25T03:26:22+08:00] 验收
+[PASS] RDK GPU 桌面配置已启用：modesetting + glamor
+[PASS] GPU/显示内核驱动：card0=galcore，card1=vs-drm
+[PASS] 硬件 EGL：Vivante Corporation
+[PASS] Xorg 2D/桌面加速：Vivante GC8000L glamor
+[WARN] 当前 HDMI 处于断开状态；已写入持久化 1080p60 配置，连接恢复后会自动应用
+[WARN] EDID 名称为 “HD TO USB”：RDK 输出端是 60Hz，但采集卡/USB 预览可能只有 24/30fps
+[INFO] glxinfo 的 llvmpipe 不作为 RDK X5 GPU 桌面失败判据；本机厂商接口是 EGL/OpenGL ES。
+[RESULT] RDK X5 GPU 桌面验收通过；HDMI 1080p60 已持久化，等待连接后实时验收。
+
+完成。日志：/home/sunrise/Documents/Codex/2026-08-25/swi/records/rdk-x5-desktop-20260825-032620.log

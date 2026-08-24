@@ -1,0 +1,14 @@
+=======================================================
+    glmark2 2021.02
+=======================================================
+    OpenGL Information
+    GL_VENDOR:     Vivante Corporation
+    GL_RENDERER:   Vivante GC8000L
+    GL_VERSION:    OpenGL ES 3.1 V6.4.14.9.674707
+=======================================================
+[desktop] duration=5.0:effect=blur: FPS: 48 FrameTime: 20.833 ms
+[build] duration=5.0:model=horse: FPS: 750 FrameTime: 1.333 ms
+[texture] duration=5.0:texture-filter=linear: FPS: 607 FrameTime: 1.647 ms
+=======================================================
+                                  glmark2 Score: 468
+=======================================================

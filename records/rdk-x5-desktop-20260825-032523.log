@@ -1,0 +1,51 @@
+
+[2026-08-25T03:25:23+08:00] 系统与图形状态
+user=sunrise display=:0.0 xauthority=/home/sunrise/.Xauthority
+Linux ubuntu 6.1.83 #1 SMP PREEMPT Wed Apr  8 21:09:59 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+RDKOS=3.5.0
+
+DRM devices:
+总计 0
+drwxr-xr-x  2 root root        120 Aug 25 03:23 by-path
+crw-rw----+ 1 root video  226,   0 Aug 25 03:12 card0
+crw-rw----+ 1 root video  226,   1 Aug 25 03:23 card1
+crw-rw----+ 1 root render 226, 128 Aug 25 03:12 renderD128
+crw-rw----+ 1 root render 226, 129 Aug 25 03:12 renderD129
+/sys/class/drm/card0/device/driver -> /sys/bus/platform/drivers/galcore
+/sys/class/drm/card1/device/driver -> /sys/bus/platform/drivers/vs-drm
+
+RDK packages:
+hobot-boot	3.1.0-20260409105641
+hobot-configs	3.1.4-20260409105753
+hobot-multimedia	3.0.5-20260409105737
+
+Active display mode:
+Screen 0: minimum 320 x 200, current 1920 x 1080, maximum 4096 x 4096
+HDMI-1 disconnected primary (normal left inverted right x axis y axis)
+
+EGL vendor:
+EGL vendor string: Vivante Corporation
+EGL vendor string: Vivante Corporation
+
+Xorg acceleration:
+[    14.987] (II) modeset(0): using drv /dev/dri/card1
+[    15.375] (II) modeset(0): glamor X acceleration enabled on Vivante GC8000L
+[    15.939] (II) modeset(0): [DRI2]   DRI driver: vs-drm
+[    15.952] (EE) AIGLX error: dlopen of /usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so failed (/usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so: cannot open shared object file: No such file or directory)
+[    15.953] (EE) AIGLX error: unable to load driver vs-drm
+
+XFCE compositor:
+true
+
+[2026-08-25T03:25:24+08:00] 验收
+[PASS] RDK GPU 桌面配置已启用：modesetting + glamor
+[PASS] GPU/显示内核驱动：card0=galcore，card1=vs-drm
+[PASS] 硬件 EGL：Vivante Corporation
+[PASS] Xorg 2D/桌面加速：Vivante GC8000L glamor
+[FAIL] 当前 HDMI 输出不是 1920x1080@60.00Hz
+[WARN] EDID 名称为 “HD TO USB”：RDK 输出端是 60Hz，但采集卡/USB 预览可能只有 24/30fps
+[INFO] glxinfo 的 llvmpipe 不作为 RDK X5 GPU 桌面失败判据；本机厂商接口是 EGL/OpenGL ES。
+[RESULT] 验收存在失败项，详情见 /home/sunrise/Documents/Codex/2026-08-25/swi/records/rdk-x5-desktop-20260825-032523.log
+
+[ERROR] 第 359 行执行失败，退出码 1。
+[ERROR] 日志：/home/sunrise/Documents/Codex/2026-08-25/swi/records/rdk-x5-desktop-20260825-032523.log

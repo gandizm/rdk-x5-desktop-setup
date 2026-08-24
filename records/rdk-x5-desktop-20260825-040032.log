@@ -1,0 +1,118 @@
+
+[2026-08-25T04:00:32+08:00] 系统与图形状态
+user=sunrise display=:0.0 xauthority=/home/sunrise/.Xauthority
+Linux ubuntu 6.1.83 #1 SMP PREEMPT Wed Apr  8 21:09:59 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+RDKOS=3.5.0
+
+DRM devices:
+总计 0
+drwxr-xr-x  2 root root        120 Aug 25 03:30 by-path
+crw-rw----+ 1 root video  226,   0 Aug 25 03:12 card0
+crw-rw----+ 1 root video  226,   1 Aug 25 03:30 card1
+crw-rw----+ 1 root render 226, 128 Aug 25 03:12 renderD128
+crw-rw----+ 1 root render 226, 129 Aug 25 03:12 renderD129
+/sys/class/drm/card0/device/driver -> /sys/bus/platform/drivers/galcore
+/sys/class/drm/card1/device/driver -> /sys/bus/platform/drivers/vs-drm
+
+RDK packages:
+hobot-boot	3.1.0-20260409105641
+hobot-configs	3.1.4-20260409105753
+hobot-multimedia	3.0.5-20260409105737
+
+Active display mode:
+Screen 0: minimum 320 x 200, current 1920 x 1080, maximum 4096 x 4096
+HDMI-1 connected 1920x1080+0+0 (normal left inverted right x axis y axis) 708mm x 398mm
+   1920x1080     60.00*+  50.00    59.94    30.00    25.00    24.00    29.97    23.98
+   1920x1080i    60.00    50.00    59.94
+   1280x720      60.00    50.00    30.00    25.00    59.94    29.97    24.00    23.98
+   1024x768      60.00
+   800x600       60.32
+   640x480       60.00    59.94
+
+EGL vendor:
+EGL vendor string: Vivante Corporation
+EGL vendor string: Vivante Corporation
+
+Xorg acceleration:
+[    14.987] (II) modeset(0): using drv /dev/dri/card1
+[    15.375] (II) modeset(0): glamor X acceleration enabled on Vivante GC8000L
+[    15.939] (II) modeset(0): [DRI2]   DRI driver: vs-drm
+[    15.952] (EE) AIGLX error: dlopen of /usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so failed (/usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so: cannot open shared object file: No such file or directory)
+[    15.953] (EE) AIGLX error: unable to load driver vs-drm
+
+XFCE compositor:
+true
+
+[2026-08-25T04:00:32+08:00] 前置检查
+[INFO] 配置备份目录：/var/backups/rdk-x5-desktop-20260825-040032
+
+[2026-08-25T04:00:33+08:00] 启用 RDK 官方 GPU 桌面配置
+
+[2026-08-25T04:00:33+08:00] 确保使用 HDMI 输出
+
+[2026-08-25T04:00:33+08:00] 写入 Xorg 1920x1080 首选模式
+
+[2026-08-25T04:00:34+08:00] 安装 HDMI 热插拔监视器，自动强制 1080p60
+
+[2026-08-25T04:00:34+08:00] 确保桌面用户拥有 GPU 设备权限
+
+[2026-08-25T04:00:34+08:00] 保持 Xfce 合成器开启，避免窗口拖动残影
+
+[2026-08-25T04:00:34+08:00] 立即切换当前 HDMI 会话到 1920x1080@60Hz
+[INFO] 配置已应用；如果本次启动前 GPU 配置处于关闭状态，需要重启后 Xorg 才会加载。
+
+[2026-08-25T04:00:34+08:00] 系统与图形状态
+user=sunrise display=:0.0 xauthority=/home/sunrise/.Xauthority
+Linux ubuntu 6.1.83 #1 SMP PREEMPT Wed Apr  8 21:09:59 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+RDKOS=3.5.0
+
+DRM devices:
+总计 0
+drwxr-xr-x  2 root root        120 Aug 25 03:30 by-path
+crw-rw----+ 1 root video  226,   0 Aug 25 03:12 card0
+crw-rw----+ 1 root video  226,   1 Aug 25 03:30 card1
+crw-rw----+ 1 root render 226, 128 Aug 25 03:12 renderD128
+crw-rw----+ 1 root render 226, 129 Aug 25 03:12 renderD129
+/sys/class/drm/card0/device/driver -> /sys/bus/platform/drivers/galcore
+/sys/class/drm/card1/device/driver -> /sys/bus/platform/drivers/vs-drm
+
+RDK packages:
+hobot-boot	3.1.0-20260409105641
+hobot-configs	3.1.4-20260409105753
+hobot-multimedia	3.0.5-20260409105737
+
+Active display mode:
+Screen 0: minimum 320 x 200, current 1920 x 1080, maximum 4096 x 4096
+HDMI-1 connected primary 1920x1080+0+0 (normal left inverted right x axis y axis) 708mm x 398mm
+   1920x1080     60.00*+  50.00    59.94    30.00    25.00    24.00    29.97    23.98
+   1920x1080i    60.00    50.00    59.94
+   1280x720      60.00    50.00    30.00    25.00    59.94    29.97    24.00    23.98
+   1024x768      60.00
+   800x600       60.32
+   640x480       60.00    59.94
+
+EGL vendor:
+EGL vendor string: Vivante Corporation
+EGL vendor string: Vivante Corporation
+
+Xorg acceleration:
+[    14.987] (II) modeset(0): using drv /dev/dri/card1
+[    15.375] (II) modeset(0): glamor X acceleration enabled on Vivante GC8000L
+[    15.939] (II) modeset(0): [DRI2]   DRI driver: vs-drm
+[    15.952] (EE) AIGLX error: dlopen of /usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so failed (/usr/lib/aarch64-linux-gnu/dri/vs-drm_dri.so: cannot open shared object file: No such file or directory)
+[    15.953] (EE) AIGLX error: unable to load driver vs-drm
+
+XFCE compositor:
+true
+
+[2026-08-25T04:00:35+08:00] 验收
+[PASS] RDK GPU 桌面配置已启用：modesetting + glamor
+[PASS] GPU/显示内核驱动：card0=galcore，card1=vs-drm
+[PASS] 硬件 EGL：Vivante Corporation
+[PASS] Xorg 2D/桌面加速：Vivante GC8000L glamor
+[PASS] HDMI 输出：1920x1080@60.00Hz
+[WARN] EDID 名称为 “HD TO USB”：RDK 输出端是 60Hz，但采集卡/USB 预览可能只有 24/30fps
+[INFO] glxinfo 的 llvmpipe 不作为 RDK X5 GPU 桌面失败判据；本机厂商接口是 EGL/OpenGL ES。
+[RESULT] RDK X5 GPU 桌面与 HDMI 1080p60 验收通过。
+
+完成。日志：/home/sunrise/Documents/Codex/2026-08-25/swi/records/rdk-x5-desktop-20260825-040032.log

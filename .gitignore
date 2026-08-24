@@ -1,0 +1,6 @@
+.agents/
+.codex/
+outputs/
+work/
+
+# Keep records/*.log intentionally: these are the requested reproducibility logs.
