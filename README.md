@@ -1,4 +1,4 @@
-# RDK X5 GPU 桌面与 HDMI 1080p60 一键配置
+# RDK X5 GPU 桌面与 HDMI 720p60 一键配置
 
 适用于 D-Robotics RDK X5、RDKOS 3.x、Ubuntu 22.04、Xfce/X11。
 
@@ -13,8 +13,8 @@ chmod +x setup-rdk-x5-desktop.sh
 
 - 启用 RDK 官方 `/etc/X11/xorg.conf.d/2-dr-accel.conf`，使用 `modesetting + glamor`。
 - 确保 HDMI 而不是 DSI 为桌面输出。
-- 将 Xorg 首选分辨率设置为 `1920x1080`。
-- 当前会话立即切换为 `1920x1080@60Hz`，并安装 HDMI 热插拔监视器；采集卡重连后也会自动恢复 60Hz。
+- 将 Xorg 首选分辨率设置为 `1280x720`，降低桌面和软件渲染负载。
+- 当前会话立即切换为 `1280x720@60Hz`，并安装 HDMI 热插拔监视器；采集卡重连后也会自动恢复 60Hz。
 - 确保桌面用户属于 `video`、`render`、`graphics` 组。
 - 保持 Xfce 合成器开启，避免 RDK GPU 桌面在窗口拖动时出现残影。
 - 自动备份被修改的系统配置，并在 `records/` 保存执行日志。
@@ -48,7 +48,7 @@ card1 -> vs-drm
 
 Ubuntu 22.04 当前的 Firefox 141 无法使用 RDK X5 的 Vivante EGL：Firefox 的 `glxtest` 与 WebRender 创建上下文流程和厂商驱动不兼容，因此 Firefox 回退到软件 WebRender/`llvmpipe`。在 1080p 动画或跳帧测试中出现约 20fps，主要是浏览器软件渲染限制，不是 HDMI 只有 20Hz，也不是 Vivante GPU 本身只有 20fps。
 
-本机使用原生 `glmark2-es2` 在 1920x1080 离屏测试得到：
+作为性能对照，本机曾使用原生 `glmark2-es2` 在 1920x1080 离屏测试得到：
 
 ```text
 GL_RENDERER: Vivante GC8000L
@@ -67,7 +67,7 @@ texture: 607 FPS
 xrandr --current
 ```
 
-如果当前模式有 `1920x1080 60.00*+`，RDK 的 HDMI 信号源就是 60Hz。本机检测到的 EDID 名称为 `HD TO USB`，这通常是 HDMI 转 USB 采集设备。采集卡可能接受 60Hz 输入，但 USB 视频流或预览软件只输出 24/30fps；这种限制不能由 RDK 上的 `xrandr` 改掉，需要在采集端选择 MJPEG 1080p60、降低为 720p60，或直接连接支持 60Hz 的显示器验证。
+如果当前模式有 `1280x720 60.00*+`，RDK 的 HDMI 信号源就是 60Hz。本机检测到的 EDID 名称为 `HD TO USB`，这通常是 HDMI 转 USB 采集设备。采集卡可能接受 60Hz 输入，但 USB 视频流或预览软件只输出 24/30fps；这种限制不能由 RDK 上的 `xrandr` 改掉，需要在采集端选择 MJPEG 720p60，或直接连接支持 60Hz 的显示器验证。
 
 ## 改动与备份
 

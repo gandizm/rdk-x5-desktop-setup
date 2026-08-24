@@ -32,7 +32,7 @@ trap on_error ERR
 
 usage() {
   cat <<'EOF'
-RDK X5 GPU 桌面与 HDMI 1080p60 一键配置
+RDK X5 GPU 桌面与 HDMI 720p60 一键配置
 
 用法：
   ./setup-rdk-x5-desktop.sh             # 应用配置（默认）
@@ -174,18 +174,18 @@ verify_state() {
 
   hdmi_output="$(detect_hdmi_output || true)"
   if [[ -z "${hdmi_output}" ]]; then
-    printf '[WARN] 当前 HDMI 处于断开状态；已写入持久化 1080p60 配置，连接恢复后会自动应用\n'
+    printf '[WARN] 当前 HDMI 处于断开状态；已写入持久化 720p60 配置，连接恢复后会自动应用\n'
     hdmi_pending=1
   elif as_desktop_user xrandr --current 2>/dev/null |
        awk -v output="${hdmi_output}" '
          $1 == output && $2 == "connected" {inside=1; next}
          inside && /^[^ ]/ {inside=0}
-         inside && $1 == "1920x1080" && $0 ~ /60\.00\*/ {found=1}
+         inside && $1 == "1280x720" && $0 ~ /60\.00\*/ {found=1}
          END {exit !found}
        '; then
-    printf '[PASS] HDMI 输出：1920x1080@60.00Hz\n'
+    printf '[PASS] HDMI 输出：1280x720@60.00Hz\n'
   else
-    printf '[FAIL] 当前 HDMI 输出不是 1920x1080@60.00Hz\n'
+    printf '[FAIL] 当前 HDMI 输出不是 1280x720@60.00Hz\n'
     failed=1
   fi
 
@@ -201,9 +201,9 @@ verify_state() {
   fi
 
   if [[ "${hdmi_pending}" -eq 1 ]]; then
-    printf '[RESULT] RDK X5 GPU 桌面验收通过；HDMI 1080p60 已持久化，等待连接后实时验收。\n'
+    printf '[RESULT] RDK X5 GPU 桌面验收通过；HDMI 720p60 已持久化，等待连接后实时验收。\n'
   else
-    printf '[RESULT] RDK X5 GPU 桌面与 HDMI 1080p60 验收通过。\n'
+    printf '[RESULT] RDK X5 GPU 桌面与 HDMI 720p60 验收通过。\n'
   fi
 }
 
@@ -241,6 +241,8 @@ apply_config() {
     /etc/X11/xorg.conf.d/xorg_dsi_ignore.conf.disable \
     /etc/X11/xorg.conf.d/xorg_hdmi_ignore.conf \
     /etc/X11/xorg.conf.d/xorg_hdmi_ignore.conf.disable \
+    /usr/local/bin/rdk-x5-force-720p60 \
+    /etc/xdg/autostart/rdk-x5-force-720p60.desktop \
     /usr/local/bin/rdk-x5-force-1080p60 \
     /etc/xdg/autostart/rdk-x5-force-1080p60.desktop; do
     backup_path "${config_path}"
@@ -276,12 +278,12 @@ apply_config() {
       /etc/X11/xorg.conf.d/xorg_dsi_ignore.conf
   fi
 
-  log_step "写入 Xorg 1920x1080 首选模式"
+  log_step "写入 Xorg 1280x720 首选模式"
   write_root_file /etc/X11/xorg.conf.d/1-resolution.conf 0644 <<'EOF'
 # Managed by setup-rdk-x5-desktop.sh
 Section "Monitor"
     Identifier "Monitor0"
-    Option "PreferredMode" "1920x1080"
+    Option "PreferredMode" "1280x720"
 EndSection
 
 Section "Screen"
@@ -291,17 +293,21 @@ Section "Screen"
     DefaultDepth 24
     SubSection "Display"
         Depth 24
-        Modes "1920x1080"
+        Modes "1280x720"
     EndSubSection
 EndSection
 EOF
 
-  log_step "安装 HDMI 热插拔监视器，自动强制 1080p60"
-  write_root_file /usr/local/bin/rdk-x5-force-1080p60 0755 <<'EOF'
+  log_step "迁移并安装 HDMI 热插拔监视器，自动强制 720p60"
+  pkill -f '^bash /usr/local/bin/rdk-x5-force-1080p60 --watch$' 2>/dev/null || true
+  as_root rm -f /usr/local/bin/rdk-x5-force-1080p60 \
+    /etc/xdg/autostart/rdk-x5-force-1080p60.desktop
+
+  write_root_file /usr/local/bin/rdk-x5-force-720p60 0755 <<'EOF'
 #!/usr/bin/env bash
 set -u
 
-apply_1080p60() {
+apply_720p60() {
   local hdmi_output=""
   hdmi_output="$(xrandr --query 2>/dev/null | awk '$2 == "connected" && $1 ~ /^HDMI/ {print $1; exit}')"
   [[ -n "${hdmi_output}" ]] || return 1
@@ -309,7 +315,7 @@ apply_1080p60() {
   if ! xrandr --query 2>/dev/null | awk -v output="${hdmi_output}" '
       $1 == output && $2 == "connected" {inside=1; next}
       inside && /^[^ ]/ {inside=0}
-      inside && $1 == "1920x1080" && $0 ~ /60\.00/ {found=1}
+      inside && $1 == "1280x720" && $0 ~ /60\.00/ {found=1}
       END {exit !found}
   '; then
     return 1
@@ -318,13 +324,13 @@ apply_1080p60() {
   if xrandr --current 2>/dev/null | awk -v output="${hdmi_output}" '
     $1 == output && $2 == "connected" {inside=1; next}
     inside && /^[^ ]/ {inside=0}
-    inside && $1 == "1920x1080" && $0 ~ /60\.00\*/ {found=1}
+    inside && $1 == "1280x720" && $0 ~ /60\.00\*/ {found=1}
     END {exit !found}
   '; then
     return 0
   fi
 
-  xrandr --output "${hdmi_output}" --mode 1920x1080 --rate 60 --primary
+  xrandr --output "${hdmi_output}" --mode 1280x720 --rate 60 --primary
 }
 
 if [[ "${1:-}" == "--watch" ]]; then
@@ -332,26 +338,26 @@ if [[ "${1:-}" == "--watch" ]]; then
   exec 9>"${runtime_dir}/rdk-x5-display-watch-${UID}.lock"
   flock -n 9 || exit 0
   while true; do
-    apply_1080p60 || true
+    apply_720p60 || true
     sleep 3
   done
 fi
 
 for attempt in $(seq 1 15); do
-  apply_1080p60 && exit 0
+  apply_720p60 && exit 0
   sleep 1
 done
 
-printf 'No connected HDMI output with 1920x1080@60 mode was found.\n' >&2
+printf 'No connected HDMI output with 1280x720@60 mode was found.\n' >&2
 exit 1
 EOF
 
-  write_root_file /etc/xdg/autostart/rdk-x5-force-1080p60.desktop 0644 <<'EOF'
+  write_root_file /etc/xdg/autostart/rdk-x5-force-720p60.desktop 0644 <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=RDK X5 HDMI 1080p60
-Comment=Force the connected RDK X5 HDMI output to 1920x1080 at 60 Hz
-Exec=/usr/local/bin/rdk-x5-force-1080p60 --watch
+Name=RDK X5 HDMI 720p60
+Comment=Force the connected RDK X5 HDMI output to 1280x720 at 60 Hz
+Exec=/usr/local/bin/rdk-x5-force-720p60 --watch
 OnlyShowIn=XFCE;
 X-GNOME-Autostart-enabled=true
 Terminal=false
@@ -368,16 +374,16 @@ EOF
   as_desktop_user xfconf-query -c xfwm4 -p /general/use_compositing -s true 2>/dev/null ||
     as_desktop_user xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s true
 
-  log_step "立即切换当前 HDMI 会话到 1920x1080@60Hz"
+  log_step "立即切换当前 HDMI 会话到 1280x720@60Hz"
   hdmi_output="$(detect_hdmi_output || true)"
   if [[ -n "${hdmi_output}" ]]; then
-    as_desktop_user xrandr --output "${hdmi_output}" --mode 1920x1080 --rate 60 --primary
+    as_desktop_user xrandr --output "${hdmi_output}" --mode 1280x720 --rate 60 --primary
   else
     printf '[WARN] 当前会话未发现 HDMI 输出；热插拔监视器会在重新连接后自动设置。\n'
   fi
 
   if command -v setsid >/dev/null 2>&1; then
-    as_desktop_user setsid -f /usr/local/bin/rdk-x5-force-1080p60 --watch \
+    as_desktop_user setsid -f /usr/local/bin/rdk-x5-force-720p60 --watch \
       >/dev/null 2>&1 </dev/null || true
   fi
 
